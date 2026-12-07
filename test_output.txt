@@ -1,0 +1,284 @@
+=== TEST: 1. Successful booking, then exit
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: alex@example.com
+Enter number of tickets: 4
+Thanks Alex Morgan for booking 4 tickets.
+Confirmation email address: alex@example.com
+46 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 4 tickets
+Book another reservation? (y/n): n
+Total bookings: 1
+Tickets sold: 4
+Tickets remaining: 46
+[exit code 0]
+
+=== TEST: 2. Multiple bookings
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: alex@example.com
+Enter number of tickets: 4
+Thanks Alex Morgan for booking 4 tickets.
+Confirmation email address: alex@example.com
+46 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 4 tickets
+Book another reservation? (y/n): y
+Enter your first name: Jamie
+Enter your last name: Lee
+Enter your email: jamie@example.com
+Enter number of tickets: 10
+Thanks Jamie Lee for booking 10 tickets.
+Confirmation email address: jamie@example.com
+36 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 4 tickets
+2. Jamie Lee - 10 tickets
+Book another reservation? (y/n): y
+Enter your first name: Sam
+Enter your last name: Rivera
+Enter your email: sam@example.org
+Enter number of tickets: 1
+Thanks Sam Rivera for booking 1 ticket.
+Confirmation email address: sam@example.org
+35 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 4 tickets
+2. Jamie Lee - 10 tickets
+3. Sam Rivera - 1 ticket
+Book another reservation? (y/n): n
+Total bookings: 3
+Tickets sold: 15
+Tickets remaining: 35
+[exit code 0]
+
+=== TEST: 3. Blank first and last name
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: 
+Name cannot be blank. Please try again.
+Enter your first name: Alex
+Enter your last name:    
+Name cannot be blank. Please try again.
+Enter your last name: Morgan
+Enter your email: alex@example.com
+Enter number of tickets: 2
+Thanks Alex Morgan for booking 2 tickets.
+Confirmation email address: alex@example.com
+48 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 2 tickets
+Book another reservation? (y/n): n
+Total bookings: 1
+Tickets sold: 2
+Tickets remaining: 48
+[exit code 0]
+
+=== TEST: 4. Invalid email formats
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: alex.example.com
+Invalid email address. Please try again.
+Enter your email: alex@
+Invalid email address. Please try again.
+Enter your email: @example.com
+Invalid email address. Please try again.
+Enter your email: alex@example
+Invalid email address. Please try again.
+Enter your email: alex@example.com
+Enter number of tickets: 2
+Thanks Alex Morgan for booking 2 tickets.
+Confirmation email address: alex@example.com
+48 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 2 tickets
+Book another reservation? (y/n): n
+Total bookings: 1
+Tickets sold: 2
+Tickets remaining: 48
+[exit code 0]
+
+=== TEST: 5. Nonnumeric quantity
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: alex@example.com
+Enter number of tickets: abc
+Invalid quantity: "abc" is not a whole number. Please try again.
+Enter number of tickets: 2.5
+Invalid quantity: "2.5" is not a whole number. Please try again.
+Enter number of tickets: 3
+Thanks Alex Morgan for booking 3 tickets.
+Confirmation email address: alex@example.com
+47 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 3 tickets
+Book another reservation? (y/n): n
+Total bookings: 1
+Tickets sold: 3
+Tickets remaining: 47
+[exit code 0]
+
+=== TEST: 6. Zero and negative quantity
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: alex@example.com
+Enter number of tickets: 0
+Invalid quantity: ticket quantity must be at least 1. Please try again.
+Enter number of tickets: -3
+Invalid quantity: ticket quantity must be at least 1. Please try again.
+Enter number of tickets: 2
+Thanks Alex Morgan for booking 2 tickets.
+Confirmation email address: alex@example.com
+48 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 2 tickets
+Book another reservation? (y/n): n
+Total bookings: 1
+Tickets sold: 2
+Tickets remaining: 48
+[exit code 0]
+
+=== TEST: 7. Request above inventory, then exact sellout
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: alex@example.com
+Enter number of tickets: 51
+Invalid quantity: only 50 tickets remaining. Please try again.
+Enter number of tickets: 4
+Thanks Alex Morgan for booking 4 tickets.
+Confirmation email address: alex@example.com
+46 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 4 tickets
+Book another reservation? (y/n): y
+Enter your first name: Jamie
+Enter your last name: Lee
+Enter your email: jamie@example.com
+Enter number of tickets: 47
+Invalid quantity: only 46 tickets remaining. Please try again.
+Enter number of tickets: 46
+Thanks Jamie Lee for booking 46 tickets.
+Confirmation email address: jamie@example.com
+0 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 4 tickets
+2. Jamie Lee - 46 tickets
+Bison Up Conference is sold out!
+Total bookings: 2
+Tickets sold: 50
+Tickets remaining: 0
+[exit code 0]
+
+=== TEST: 8. Exact sellout across two bookings
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: alex@example.com
+Enter number of tickets: 30
+Thanks Alex Morgan for booking 30 tickets.
+Confirmation email address: alex@example.com
+20 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 30 tickets
+Book another reservation? (y/n): y
+Enter your first name: Jamie
+Enter your last name: Lee
+Enter your email: jamie@example.com
+Enter number of tickets: 20
+Thanks Jamie Lee for booking 20 tickets.
+Confirmation email address: jamie@example.com
+0 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 30 tickets
+2. Jamie Lee - 20 tickets
+Bison Up Conference is sold out!
+Total bookings: 2
+Tickets sold: 50
+Tickets remaining: 0
+[exit code 0]
+
+=== TEST: 9. Exit prompt: invalid answer, then n
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: alex@example.com
+Enter number of tickets: 4
+Thanks Alex Morgan for booking 4 tickets.
+Confirmation email address: alex@example.com
+46 tickets remaining for Bison Up Conference
+Current bookings:
+1. Alex Morgan - 4 tickets
+Book another reservation? (y/n): maybe
+Please enter y or n.
+Book another reservation? (y/n): n
+Total bookings: 1
+Tickets sold: 4
+Tickets remaining: 46
+[exit code 0]
+
+=== TEST: 10. Input ends early (EOF)
+Welcome to the Bison Up Conference!
+Sessions:
+  1. Intro to Go Programming
+  2. Building Cloud Services
+  3. Concurrency in Practice
+Available tickets: 50
+Enter your first name: Alex
+Enter your last name: Morgan
+Enter your email: 
+Input ended. Closing bookings.
+Total bookings: 0
+Tickets sold: 0
+Tickets remaining: 50
+[exit code 0]
